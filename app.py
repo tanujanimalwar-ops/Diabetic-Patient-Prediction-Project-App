@@ -4,11 +4,9 @@ import pandas as pd
 import pickle
 
 # Load model and scaler
-with open("model.pkl", "rb") as f:
-    model = pickle.load(f)
+model = pickle.load(open("model.pkl",'rb'))
 
-with open("sc.pkl", "rb") as f:
-    sc = pickle.load(f)
+sc = pickle.load(open("sc.pkl",'rb'))
 
 st.title("🩺 Diabetic Patient Prediction")
 
