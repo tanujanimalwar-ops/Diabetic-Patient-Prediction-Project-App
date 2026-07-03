@@ -4,7 +4,7 @@ import pandas as pd
 import pickle
 
 # Load model and scaler
-model = pickle.load(open("model.pkl",'wb'))
+model = pickle.load(open("model.pkl",'rb'))
 
 sc = pickle.load(open("sc.pkl",'rb'))
 
