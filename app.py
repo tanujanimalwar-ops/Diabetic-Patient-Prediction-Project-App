@@ -1,15 +1,16 @@
+Try AI directly in your favorite apps … Use Gemini to generate drafts and refine content, plus get Gemini Pro with access to Google's next-gen AI for ₹1,950 ₹489 for 3 months
+1
+100%
 import streamlit as st
 import numpy as np
 import pandas as pd
 import pickle
 
-# Load model and scaler
-model = pickle.load(open("model.pkl",'rb'))
+model = pickle.load(open("model.pkl", 'rb'))
+sc = pickle.load(open("sc.pkl", 'rb'))
 
-sc = pickle.load(open("sc.pkl",'rb'))
 
-st.title("🩺 Diabetic Patient Prediction")
-
+st.title("Diabetic Patient Prediction")
 col1, col2 = st.columns(2)
 
 with col1:
@@ -30,30 +31,14 @@ with col2:
     SkinThickness = st.slider("Skin Thickness", 7, 99, 20)
     BMI = st.slider("BMI", 18.0, 50.0, 32.0, step=0.1)
     Age = st.slider("Age", 21, 81, 33)
-
+    
 if st.button("Predict"):
-
-    columns = [
-        "Pregnancies",
-        "Glucose",
-        "BloodPressure",
-        "SkinThickness",
-        "Insulin",
-        "BMI",
-        "DiabetesPedigreeFunction",
-        "Age"
-    ]
-
-    data = pd.DataFrame([[Pregnancies, Glucose, BloodPressure,
-                          SkinThickness, Insulin, BMI,
-                          DiabetesPedigreeFunction, Age]],
-                        columns=columns)
-
-    data = sc.transform(data)
-
-    prediction = model.predict(data)
-
-    if prediction[0] == 1:
-        st.error("🔴 Yes, Patient is Diabetic")
+    columns = ['Pregnancies', 'Glucose', 'BloodPressure', 'SkinThickness', 'Insulin', 'BMI', 'DiabetesPedigreeFunction', 'Age']
+    myinput = [[Pregnancies, Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction, Age]]
+    myinput = pd.DataFrame(data  = myinput, columns = columns)
+    myinput = pd.DataFrame(data  = sc.transform(myinput), columns = columns)
+    result = model.predict(myinput)
+    if result[0] == 0:
+        st.error("No, patient is not diabetic")
     else:
-        st.success("🟢 No, Patient is Not Diabetic")
+        st.success("Yes, patient is diabetic")
